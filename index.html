@@ -1,0 +1,280 @@
+ет вот мой код
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mebel V Trende — комфорт Беларуси и надёжность России</title>
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="container header">
+        <div class="brand">
+            <img src="assets/img/logo.jpg" alt="logo">
+            <div>
+                <h1>Мебель <span style="color:var(--accent)">V</span> ТРЕНДЕ</h1>
+                <p>Диваны • Столы • Стулья</p>
+            </div>
+        </div>
+        <div class="nav">
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+            <button id="openCart" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted)">
+                Корзина <span id="cartCount" style="font-weight:800;margin-left:8px">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO + FILTER -->
+    <div class="container hero">
+        <div class="hero-card">
+            <h2>Мебель, которая сочетает стиль и практичность</h2>
+            <p>Минималистичный дизайн, качественные материалы и удобная сборка. Выбирай диван, стол или стул — доставка по Казахстану.</p>
+            <div class="hero-cta">
+                <a class="cta" href="#catalog">Смотреть каталог</a>
+                <a class="cta" href="#contacts" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.03)">Связаться</a>
+            </div>
+            <div class="filters" style="margin-top:14px;">
+                <input id="search" class="input" placeholder="Поиск по названию...">
+                <label style="color:var(--muted);margin-left:8px">До цены: <span id="priceVal">₸2 000 000</span></label>
+                <input id="price" type="range" min="10000" max="2000000" step="10000" value="2000000" style="width:220px; margin-left:8px">
+            </div>
+        </div>
+        <div class="sidebar-card">
+            <h3 style="margin:0 0 12px">Категории</h3>
+            <div class="categories">
+                <div id="catAll" class="cat">Все</div>
+                <div id="catSofas" class="cat">Диваны</div>
+                <div id="catTables" class="cat">Столы</div>
+                <div id="catChairs" class="cat">Стулья</div>
+            </div>
+            <div style="margin-top:16px">
+                <h4 style="margin:0 0 8px">Почему мы</h4>
+                <ul style="margin:0;padding-left:18px;color:var(--muted)">
+                    <li>Мебель, которая действительно в тренде</li>
+                    <li>Гарантия 18 месяцев</li>
+                    <li>Доставка по г. Костанай</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATALOG -->
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:end">
+            <h2 id="catalog">Каталог</h2>
+            <div style="color:var(--muted)">Товаров: <span id="count">0</span></div>
+        </div>
+        <div id="productsGrid" class="grid"></div>
+
+        <div class="banner" style="margin-top:28px;padding:20px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#111;display:flex;justify-content:space-between;align-items:center">
+            <div><strong>«Mebel V Trende — когда качество встречает дизайн»</strong><div style="color:#111;margin-top:6px">Есть возможность сделать под заказ.</div></div>
+            <div><a href="#contacts" style="background:#111;padding:10px 12px;border-radius:10px;color:var(--accent)">Получить консультацию</a></div>
+        </div>
+
+        <div id="about" style="margin-top:36px">
+            <h2>О компании</h2>
+            <p style="color:var(--muted)">«Mebel V Trende — комфорт Беларуси и надёжность России в вашем доме».</p>
+        </div>
+
+        <div id="contacts" style="margin-top:24px">
+            <h2>Контакты</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="sidebar-card">
+                    <p>Позвоните или напишите — поможем с выбором и расчетом доставки.</p>
+                    <p><b>Телефон:</b> +7 708 745-01-67<br><b>WhatsApp:</b> wa.me/77087450167<br><b>Email:</b> maksimshulzztb99@gmail.com</p>
+                </div>
+                <div class="sidebar-card">
+                    <form onsubmit="event.preventDefault(); alert('Демо: форма отправки не настроена');">
+                        <input class="input" placeholder="Имя" style="width:100%;margin-bottom:8px">
+                        <input class="input" placeholder="Телефон" style="width:100%;margin-bottom:8px">
+                        <textarea class="input" placeholder="Комментарий" rows="4" style="width:100%;"></textarea>
+                        <div style="margin-top:8px"><button id="submitContact" class="cta" type="submit">Отправить</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" style="margin-top:36px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>© <span id="year"></span> Мебель v Тренде</div>
+                <div style="color:var(--muted)">Сборка и доставка по городу бесплатно • Гарантия 18 мес</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART FAB -->
+    <button id="cartFab" class="cart-fab">🛒 <span id="cartCountSmall">Корзина</span></button>
+
+    <!-- CART PANEL -->
+    <div id="cartPanel" style="position:fixed;right:-420px;top:0;width:380px;height:100vh;background:linear-gradient(180deg,#0b0b0d,#0a0a0c);box-shadow: -20px 0 60px rgba(0,0,0,.6);transition:right .25s ease;padding:18px;z-index:90;border-left:1px solid rgba(255,255,255,0.02)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Корзина <span id="cartCountPanel" style="font-weight:800">0</span></h3>
+            <button id="closeCart" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;color:var(--muted)">Закрыть</button>
+        </div>
+        <div id="cartList" style="margin-top:12px;overflow:auto;height:72vh;background:transparent"></div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="color:var(--muted)">Итого</div><div id="cartTotal" style="font-weight:900">₸0</div></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+                <button id="checkout" class="cta">Оформить</button>
+                <button id="clearCartBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:var(--muted)">Очистить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal" onclick="closeModal(event)">
+        <div class="panel" onclick="event.stopPropagation()">
+            <div class="left"></div>
+            <div class="right"></div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        const state = {
+            products: [
+                { id: 'S1', title: 'Диван «Гранд»', cat: 'sofas', price: 1395500, img: 'assets/img/Dgrand.jpg', desc: 'Диван Гранд-современный стильный диван.Каркас дивана-дереяный брус,прижина"змейка", наполнение - пенополиуретан .' },
+                { id: 'S2', title: 'Диван «Кредо»', cat: 'sofas', price: 971000, img: 'assets/img/Credo.jpg', desc: 'Стильный диван в стиле лофт.' },
+                { id: 'T1', title: 'Стол «Фуд»', cat: 'tables', price: 238000, img: 'assets/img/fud.jpg', desc: 'Обеденный стол.' },
+                { id: 'T2', title: 'Стол «Рапсодия»', cat: 'tables', price: 492000, img: 'assets/img/rapsodia.jpg', desc: 'Минималистичный стол.' },
+                { id: 'C1', title: 'Стол «Мун»', cat: 'chairs', price: 139000, img: 'assets/img/moon.jpg', desc: 'Комфортный стул.' },
+                { id: 'C2', title: 'Кресло «Софт»', cat: 'chairs', price: 256000, img: 'assets/img/kreslosoft.jpg', desc: 'Узкий стул для компактных кухонь.' }
+            ],
+            cart: JSON.parse(localStorage.getItem('mvt_cart') || '{}'),
+            filter: 'all',
+            q: '',
+            max: 2000000
+        };
+
+        const formatKZT = n => new Intl.NumberFormat('ru-KZ', { style: 'currency', currency: 'KZT', maximumFractionDigits: 0 }).format(n);
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const items = state.products.filter(p => (state.filter === 'all' || p.cat === state.filter) && p.price <= state.max && p.title.toLowerCase().includes(state.q));
+            grid.innerHTML = items.map(p => `
+                        <div class="product">
+                          <div class="media"><img src="${p.img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover"></div>
+                          <div class="body">
+                            <h3>${p.title}</h3>
+                            <div class="row"><div class="price">${formatKZT(p.price)}</div><div class="badge">В наличии</div></div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                              <button class="cta" onclick="openModal('${p.id}')">Подробнее</button>
+                              <button onclick="addToCart('${p.id}')" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted)">Добавить</button>
+                            </div>
+                          </div>
+                        </div>
+                      `).join('');
+            document.getElementById('count').textContent = items.length;
+        }
+
+        function saveCart() {
+            localStorage.setItem('mvt_cart', JSON.stringify(state.cart));
+        }
+
+        function addToCart(id) {
+            state.cart[id] = (state.cart[id] || 0) + 1;
+            saveCart();
+            updateCart();
+            alert('Товар добавлен в корзину');
+        }
+
+        function changeQty(id, delta) {
+            state.cart[id] = Math.max(0, (state.cart[id] || 0) + delta);
+            if (state.cart[id] === 0) delete state.cart[id];
+            saveCart();
+            updateCart();
+        }
+
+        function removeFromCart(id) {
+            delete state.cart[id];
+            saveCart();
+            updateCart();
+        }
+
+        function updateCart() {
+            const entries = Object.entries(state.cart);
+            const count = entries.reduce((a, [, q]) => a + q, 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartCountSmall').textContent = 'Корзина (' + count + ')';
+            document.getElementById('cartCountPanel').textContent = count;
+
+            const list = document.getElementById('cartList');
+            if (entries.length === 0) {
+                list.innerHTML = '<div style="color:var(--muted);padding:12px">Корзина пуста</div>';
+                document.getElementById('cartTotal').textContent = formatKZT(0);
+                return;
+            }
+            let sum = 0;
+            list.innerHTML = entries.map(([id, qty]) => {
+                const p = state.products.find(x => x.id === id);
+                const total = p.price * qty;
+                sum += total;
+                return `
+                          <div style="display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid rgba(255,255,255,0.02)">
+                            <img src="${p.img}" style="width:64px;height:48px;object-fit:cover;border-radius:6px">
+                            <div style="flex:1">
+                              <div style="font-weight:700">${p.title}</div>
+                              <div style="color:var(--muted);font-size:13px">${formatKZT(p.price)} × ${qty} = ${formatKZT(total)}</div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:6px">
+                              <div style="display:flex;gap:6px">
+                                <button onclick="changeQty('${id}',-1)" style="padding:6px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.03)">-</button>
+                                <button onclick="changeQty('${id}',1)" style="padding:6px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.03)">+</button>
+                              </div>
+                              <button onclick="removeFromCart('${id}')" style="padding:6px;border-radius:6px;background:transparent;border:none;color:#ff7a7a">Удалить</button>
+                            </div>
+                          </div>
+                        `;
+            }).join('');
+            document.getElementById('cartTotal').textContent = formatKZT(sum);
+        }
+
+        function clearCart() {
+            state.cart = {};
+            saveCart();
+            updateCart();
+        }
+
+        // Modal
+        function openModal(id) {
+            const p = state.products.find(x => x.id === id);
+            document.querySelector('.modal').classList.add('open');
+            document.querySelector('.modal .left').innerHTML = '<img src="' + p.img + '" style="width:100%;height:420px;object-fit:cover;border-radius:8px">';
+            document.querySelector('.modal .right').innerHTML = '<h3 style="margin-top:0">' + p.title + '</h3><p style="color:var(--muted)">' + p.desc + '</p><p style="font-weight:800;margin-top:12px">' + formatKZT(p.price) + '</p>' +
+                '<div style="margin-top:14px;display:flex;gap:8px"><button class="cta" onclick="addToCart(\'' + p.id + '\'); closeModal();">Купить</button><button style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted)" onclick="closeModal()">Закрыть</button></div>';
+        }
+        function closeModal() {
+            document.querySelector('.modal').classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+
+            document.getElementById('catAll').addEventListener('click', () => { state.filter = 'all'; renderProducts(); });
+            document.getElementById('catSofas').addEventListener('click', () => { state.filter = 'sofas'; renderProducts(); });
+            document.getElementById('catTables').addEventListener('click', () => { state.filter = 'tables'; renderProducts(); });
+            document.getElementById('catChairs').addEventListener('click', () => { state.filter = 'chairs'; renderProducts(); });
+
+            document.getElementById('search').addEventListener('input', e => { state.q = e.target.value.toLowerCase(); renderProducts(); });
+
+            const price = document.getElementById('price');
+            document.getElementById('priceVal').textContent = formatKZT(price.value);
+            price.addEventListener('input', e => { state.max = +e.target.value; document.getElementById('priceVal').textContent = formatKZT(state.max); renderProducts(); });
+
+            const cartPanel = document.getElementById('cartPanel');
+            document.getElementById('cartFab').addEventListener('click', () => { cartPanel.style.right = cartPanel.style.right === '0px' ? '-420px' : '0px'; });
+            document.getElementById('openCart').addEventListener('click', () => { cartPanel.style.right = cartPanel.style.right === '0px' ? '-420px' : '0px'; });
+            document.getElementById('closeCart').addEventListener('click', () => { cartPanel.style.right = '-420px'; });
+            document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+            document.getElementById('checkout').addEventListener('click', () => { alert('Демо: свяжитесь с нами для оформления заказа.'); });
+            document.getElementById('submitContact').addEventListener('click', () => { alert('Демо: сообщение отправлено (локально)'); });
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
